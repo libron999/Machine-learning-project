@@ -1,10 +1,10 @@
-# ICAFusion RGB
+# Machine learning project
 
 ## Project Overview
 
-ICAFusion RGB combines an aligned infrared image and a visible RGB image into a single full-resolution color image. In a nighttime road scene, infrared can reveal a pedestrian in shadow, while the visible image captures lane markings, signs, and color. The goal is to preserve both kinds of information in the fused image.
+This project combines an aligned infrared image and a visible RGB image into a single full-resolution color image. In a nighttime road scene, infrared can reveal a pedestrian in shadow, while the visible image captures lane markings, signs, and color. The goal is to preserve both kinds of information in the fused image.
 
-This project adapts [ICAFusion](https://doi.org/10.1109/TMM.2022.3228685) for direct RGB prediction on the [MSRS dataset](https://github.com/Linfeng-Tang/MSRS). The generator uses three paths to extract infrared, visible, and joint features. At three scales, interactive attention weighs the two modalities by feature channel and spatial location. Compensatory attention passes selected features to the decoder through skip connections, helping it recover fine details.
+This project adapts the model for direct RGB prediction on the [MSRS dataset](https://github.com/Linfeng-Tang/MSRS). The generator uses three paths to extract infrared, visible, and joint features. At three scales, interactive attention weighs the two modalities by feature channel and spatial location. Compensatory attention passes selected features to the decoder through skip connections, helping it recover fine details.
 
 During training, two discriminators assess thermal intensity and visible appearance alongside luminance and chroma losses. At inference, the generator alone predicts all three RGB channels.
 
